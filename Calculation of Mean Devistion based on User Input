@@ -1,0 +1,34 @@
+import java.util.Scanner;
+
+public class MeanDeviation {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double[] numbers = new double[5];
+        double sum = 0;
+
+        // Step 1: Input 5 numbers
+        System.out.println("Enter 5 numbers:");
+        for (int i = 0; i < 5; i++) {
+            numbers[i] = sc.nextDouble();
+            sum += numbers[i];
+        }
+
+        // Step 2: Calculate mean
+        double mean = sum / 5;
+
+        // Step 3: Calculate the sum of absolute deviations
+        double deviationSum = 0;
+        for (int i = 0; i < 5; i++) {
+            deviationSum += Math.abs(numbers[i] - mean);
+        }
+
+        // Step 4: Calculate mean deviation
+        double meanDeviation = deviationSum / 5;
+
+        // Step 5: Display results
+        System.out.println("\nMean = " + mean);
+        System.out.println("Mean Deviation = " + meanDeviation);
+
+        sc.close();
+    }
+}
